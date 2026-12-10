@@ -5,7 +5,7 @@ import {
   Smartphone,
   Mail,
   Globe,
-  Send,
+  MessageCircle,
   CheckCircle2,
   Copy,
   Check,
@@ -24,7 +24,10 @@ const QUANTITY_OPTIONS = [
   { value: '50-200', label: { en: '50 – 200 Uniforms', ar: '٥٠ – ٢٠٠ طقم' } },
   { value: '200-500', label: { en: '200 – 500 Uniforms', ar: '٢٠٠ – ٥٠٠ طقم' } },
   { value: '500+', label: { en: '500+ Enterprise Supply', ar: 'أكثر من ٥٠٠ طقم (توريد مؤسسي)' } },
+  { value: 'custom', label: { en: 'Enter Manual Quantity...', ar: 'إدخال الكمية يدوياً...' } },
 ];
+
+const WHATSAPP_NUMBER = '966530747038';
 
 export const QuoteFooterSection: React.FC<QuoteFooterSectionProps> = ({
   lang,
@@ -35,6 +38,7 @@ export const QuoteFooterSection: React.FC<QuoteFooterSectionProps> = ({
   const [contactInfo, setContactInfo] = useState('');
   const [sector, setSector] = useState('corporate');
   const [quantity, setQuantity] = useState('50-200');
+  const [manualQuantity, setManualQuantity] = useState('');
   const [itemsNeeded, setItemsNeeded] = useState('');
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -59,18 +63,29 @@ export const QuoteFooterSection: React.FC<QuoteFooterSectionProps> = ({
   const sectorLabel =
     SECTOR_FILTERS.find((s) => s.id === sector)?.label[lang] ?? sector;
 
+  const resolvedQuantity =
+    quantity === 'custom'
+      ? manualQuantity.trim() || 'Custom'
+      : QUANTITY_OPTIONS.find((q) => q.value === quantity)?.label[lang] ?? quantity;
+
   const formattedBrief = [
+    `*Kanz Al Khaleej Uniforms - Quote Request*`,
     `Company: ${companyName || 'N/A'}`,
     `Contact: ${contactInfo || 'N/A'}`,
     `Sector: ${sectorLabel}`,
-    `Estimated Quantity: ${quantity}`,
+    `Estimated Quantity: ${resolvedQuantity}`,
     `Items Needed: ${itemsNeeded || 'General Uniform Inquiry'}`,
     `Notes: ${notes || 'None'}`,
   ].join('\n');
 
+  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    formattedBrief
+  )}`;
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
+    window.open(whatsappHref, '_blank', 'noopener,noreferrer');
   };
 
   const handleCopySummary = async () => {
@@ -82,10 +97,6 @@ export const QuoteFooterSection: React.FC<QuoteFooterSectionProps> = ({
       // Clipboard fallback ignored if blocked
     }
   };
-
-  const mailtoHref = `mailto:${BRAND_INFO.contact.email}?subject=${encodeURIComponent(
-    `Uniform Quote Request - ${companyName || 'New Inquiry'}`
-  )}&body=${encodeURIComponent(formattedBrief)}`;
 
   return (
     <>
@@ -190,13 +201,13 @@ export const QuoteFooterSection: React.FC<QuoteFooterSectionProps> = ({
                       <div>
                         <h3 className="text-xl font-extrabold text-white">
                           {lang === 'en'
-                            ? 'Quote Request Prepared!'
-                            : 'تم تجهيز طلب عرض السعر بنجاح!'}
+                            ? 'WhatsApp Quote Message Ready!'
+                            : 'رسالة طلب عرض السعر عبر واتساب جاهزة!'}
                         </h3>
                         <p className="text-sm text-zinc-400">
                           {lang === 'en'
-                            ? 'Send directly via email or copy your structured brief to share with our sales team.'
-                            : 'يمكنك إرساله مباشرة عبر البريد الإلكتروني أو نسخ الملخص للتواصل السريع.'}
+                            ? 'Send your quote request directly to our Dammam sales team on WhatsApp.'
+                            : 'أرسل طلب عرض السعر مباشرة إلى فريق المبيعات في الدمام عبر واتساب.'}
                         </p>
                       </div>
                     </div>
@@ -210,14 +221,16 @@ export const QuoteFooterSection: React.FC<QuoteFooterSectionProps> = ({
 
                     <div className="flex flex-wrap gap-3">
                       <a
-                        href={mailtoHref}
+                        href={whatsappHref}
+                        target="_blank"
+                        rel="noreferrer"
                         className="inline-flex items-center gap-2 rounded-xl bg-[#991b1b] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#b91c1c]"
                       >
-                        <Mail className="h-4 w-4" />
+                        <MessageCircle className="h-4 w-4" />
                         <span>
                           {lang === 'en'
-                            ? 'Send via Email Client'
-                            : 'إرسال عبر البريد الإلكتروني'}
+                            ? 'Send via WhatsApp'
+                            : 'إرسال عبر واتساب'}
                         </span>
                       </a>
 
@@ -320,6 +333,20 @@ export const QuoteFooterSection: React.FC<QuoteFooterSectionProps> = ({
                             </option>
                           ))}
                         </select>
+                        {quantity === 'custom' && (
+                          <input
+                            type="text"
+                            required
+                            value={manualQuantity}
+                            onChange={(e) => setManualQuantity(e.target.value)}
+                            placeholder={
+                              lang === 'en'
+                                ? 'Enter exact quantity (e.g. 350 uniforms)'
+                                : 'أدخل الكمية المطلوبة (مثال: ٣٥٠ طقم)'
+                            }
+                            className="mt-2.5 w-full rounded-xl border border-red-800/70 bg-[#09090c] px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-red-500 focus:outline-none"
+                          />
+                        )}
                       </div>
                     </div>
 
@@ -364,9 +391,9 @@ export const QuoteFooterSection: React.FC<QuoteFooterSectionProps> = ({
                       type="submit"
                       className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#991b1b] to-[#dc2626] px-6 py-4 text-sm font-extrabold text-white shadow-xl shadow-red-950/60 transition hover:from-[#b91c1c] hover:to-[#ef4444]"
                     >
-                      <Send className="h-4 w-4" />
+                      <MessageCircle className="h-4 w-4" />
                       <span>
-                        {lang === 'en' ? 'Submit Bulk Quote Inquiry' : 'إرسال طلب عرض السعر'}
+                        {lang === 'en' ? 'Send Quote via WhatsApp' : 'إرسال الطلب عبر واتساب'}
                       </span>
                     </button>
                   </form>
