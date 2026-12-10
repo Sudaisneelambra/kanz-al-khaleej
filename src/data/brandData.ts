@@ -44,7 +44,6 @@ import turnoutGearImg from '../assets/pdf-extract/firefighter/page17-turnout-gea
 import fireSuitsImg from '../assets/pdf-extract/firefighter/page17-fire-suits.jpg';
 
 // Polo T-Shirts (Pages 19, 20)
-import poloBannerImg from '../assets/pdf-extract/polo/page19-polo-banner.jpg';
 import poloShirtsImg from '../assets/pdf-extract/polo/page19-polo-shirts.jpg';
 import poloCustomImg from '../assets/pdf-extract/polo/page20-polo-custom.jpg';
 
