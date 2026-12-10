@@ -1,0 +1,16 @@
+{
+  "name": "Kanz Al Khaleej Uniforms Est.",
+  "short_name": "Kanz Uniforms",
+  "description": "Leading uniform manufacturer and B2B supplier in Dammam, Saudi Arabia.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08080a",
+  "theme_color": "#991b1b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

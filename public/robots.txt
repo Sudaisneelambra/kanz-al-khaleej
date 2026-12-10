@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kanz-al-khaleej-uniforms.vercel.app/sitemap.xml
